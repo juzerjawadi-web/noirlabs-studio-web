@@ -32,6 +32,7 @@ import { calculateInvoice } from '@/lib/calc';
 import { formatCurrency } from '@/lib/utils';
 import { AppView } from './AppShell';
 import { Button } from '@/components/ui/button';
+import { OptimizedPicture } from './ui/OptimizedPicture';
 
 export interface DossierFolder {
   id: string;
@@ -637,11 +638,14 @@ export function ArchivalDossierRack({
           {/* Main Visual Frame with Overlay Interactive Columns - Full Width Edge to Edge */}
           <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] lg:aspect-[2752/1200] overflow-hidden bg-black select-none">
             {/* Base Image with Floating 3D and Transparency */}
-            <img
-              src={`${import.meta.env.BASE_URL}in.jpg`}
+            <OptimizedPicture
+              baseName="in"
+              fallbackExt="jpg"
+              widths={[480, 768, 1280, 1920]}
+              sizes="100vw"
+              width={1920}
+              height={1072}
               alt="Noir Archival Folders Dossier"
-              loading="lazy"
-              decoding="async"
               className="w-full h-full object-cover object-center filter contrast-[1.03] brightness-[0.98] transition-all duration-300 animate-float drop-shadow-2xl"
               style={{
                 WebkitMaskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)',
@@ -810,7 +814,7 @@ export function ArchivalDossierRack({
                 <div
                   className="absolute inset-0 opacity-25 group-hover:opacity-40 transition-opacity bg-cover"
                   style={{
-                    backgroundImage: `url(${import.meta.env.BASE_URL}in.jpg)`,
+                    backgroundImage: `image-set(url("${import.meta.env.BASE_URL}in.avif") type("image/avif"), url("${import.meta.env.BASE_URL}in.webp") type("image/webp"), url("${import.meta.env.BASE_URL}in.jpg") type("image/jpeg"))`,
                     backgroundPosition: `${folder.centerPct}% center`,
                     backgroundSize: '1000% 100%',
                   }}
@@ -943,7 +947,7 @@ export function ArchivalDossierRack({
                     <div
                       className="w-full h-full bg-cover transition-transform duration-500 group-hover:scale-105"
                       style={{
-                        backgroundImage: `url(${import.meta.env.BASE_URL}in.jpg)`,
+                        backgroundImage: `image-set(url("${import.meta.env.BASE_URL}in.avif") type("image/avif"), url("${import.meta.env.BASE_URL}in.webp") type("image/webp"), url("${import.meta.env.BASE_URL}in.jpg") type("image/jpeg"))`,
                         backgroundPosition: `${selectedFolder.centerPct}% center`,
                         backgroundSize: '1000% 100%',
                       }}

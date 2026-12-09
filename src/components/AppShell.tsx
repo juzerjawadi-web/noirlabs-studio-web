@@ -34,8 +34,8 @@ export function AppShell({
         onCurrencyChange={onCurrencyChange}
       />
 
-      {/* Main Content Area - padded to clear 44px fixed Apple header */}
-      <main className="relative z-10 flex-grow pt-[44px]">{children}</main>
+      {/* Main Content Area - padded to clear 44px fixed Apple header + safe area */}
+      <main className="relative z-10 flex-grow pt-[calc(44px+env(safe-area-inset-top))]">{children}</main>
 
       {/* Footer for all pages */}
       <KresnaFooter />

@@ -86,6 +86,10 @@ export default function Testimonial1() {
                       <img
                         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80"
                         alt="Creative Director"
+                        width={256}
+                        height={256}
+                        loading="lazy"
+                        decoding="async"
                         className="object-cover w-full h-full"
                         style={{ objectPosition: 'center' }}
                       />
@@ -119,6 +123,10 @@ export default function Testimonial1() {
                       <img
                         src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80"
                         alt="Operations Lead"
+                        width={256}
+                        height={256}
+                        loading="lazy"
+                        decoding="async"
                         className="object-cover w-full h-full"
                         style={{ objectPosition: 'center' }}
                       />

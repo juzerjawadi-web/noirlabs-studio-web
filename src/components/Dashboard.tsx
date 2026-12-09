@@ -95,23 +95,23 @@ export function Dashboard({
             <Sparkles className="w-3.5 h-3.5 text-off-white" />
             <span className="tracking-wide uppercase text-[10px]">Next-Generation Studio Invoicing</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-off-white leading-tight break-words">
+          <h1 className="text-[clamp(1.65rem,4.5vw,3rem)] font-heading font-black tracking-tight text-off-white leading-tight break-words">
             Create professional{' '}
             <span className="bg-gradient-to-r from-off-white via-soft-gray to-off-white bg-clip-text text-transparent">
               invoices
             </span>{' '}
             in seconds.
           </h1>
-          <p className="text-light-gray text-xs sm:text-sm sm:text-base font-normal max-w-xl">
+          <p className="text-light-gray text-sm sm:text-base font-normal max-w-xl">
             Create, manage and send high-converting studio invoices with live math, multi-currency support, and instant PDF generation.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto">
           <Button
             onClick={onCreateNew}
             size="lg"
-            className="font-heading font-bold"
+            className="font-heading font-bold w-full sm:w-auto min-h-[44px]"
           >
             <Plus className="w-4 h-4" />
             <span>New Invoice</span>
@@ -171,7 +171,7 @@ export function Dashboard({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, delay: 0.15 }}
-          className="glass-panel glass-panel-hover p-4 rounded-2xl relative overflow-visible group"
+          className="glass-panel glass-panel-hover p-4 rounded-2xl relative overflow-visible group min-h-[124px]"
         >
           <div className="flex items-center justify-between mb-2 relative z-10">
             <div className="flex items-center gap-1.5">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Sparkles, User, Briefcase, GraduationCap, Cpu, Image as ImageIcon, QrCode } from 'lucide-react';
+import { OptimizedPicture } from './ui/OptimizedPicture';
 
 interface ScrapbookElement {
   id: string;
@@ -209,11 +210,14 @@ export function InteractiveScrapbook() {
         <div className="relative w-full aspect-[1200/1680] max-h-[85vh] sm:max-h-[1200px] mx-auto group select-none animate-float drop-shadow-[0_20px_50px_rgba(255,255,255,0.05)]">
           
           {/* Base Image with Floating 3D and Transparency */}
-          <img 
-            src={`${import.meta.env.BASE_URL}fl.jpg`} 
-            alt="Multimedia Portfolio Scrapbook" 
-            loading="lazy"
-            decoding="async"
+          <OptimizedPicture
+            baseName="fl"
+            fallbackExt="jpg"
+            widths={[480, 768]}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            width={1200}
+            height={1680}
+            alt="Multimedia Portfolio Scrapbook"
             className="w-full h-full object-cover rounded-xl sm:rounded-3xl"
             style={{
               WebkitMaskImage: 'radial-gradient(ellipse at center, black 70%, transparent 100%)',

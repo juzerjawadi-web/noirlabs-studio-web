@@ -348,7 +348,7 @@ export function InkFrameHeader({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
                     transition={{ duration: 0.14 }}
-                    className="absolute right-0 mt-2 w-72 rounded-2xl shadow-2xl p-3 z-50 bg-black/90 backdrop-blur-2xl border border-white/[0.12] text-white"
+                    className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl p-3 z-50 bg-black/90 backdrop-blur-2xl border border-white/[0.12] text-white"
                   >
                     <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.08]">
                       <span className="text-[12px] font-semibold text-white/90">Notifications</span>
@@ -437,7 +437,7 @@ export function InkFrameHeader({
               </div>
             ) : (
               <button
-                onClick={() => (window.location.href = "/login.html")}
+                onClick={() => (window.location.href = `${import.meta.env.BASE_URL}login.html`)}
                 className="text-[11px] font-medium tracking-tight px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               >
                 Sign In
@@ -575,7 +575,7 @@ export function InkFrameHeader({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 top-[44px] z-40 bg-[rgba(0,0,0,0.96)] backdrop-blur-[35px] flex flex-col justify-between px-8 py-8 md:hidden overflow-y-auto"
+            className="fixed inset-x-0 top-[calc(44px+env(safe-area-inset-top))] h-[calc(100dvh-44px-env(safe-area-inset-top))] z-40 bg-[rgba(0,0,0,0.96)] backdrop-blur-[35px] flex flex-col justify-between px-6 sm:px-8 py-8 pb-[calc(2rem+env(safe-area-inset-bottom))] md:hidden overflow-y-auto"
             style={{
               fontFamily:
                 '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif',
@@ -641,9 +641,9 @@ export function InkFrameHeader({
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    window.location.href = "/login.html";
+                    window.location.href = `${import.meta.env.BASE_URL}login.html`;
                   }}
-                  className="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-xs tracking-tight text-center cursor-pointer shadow-lg"
+                  className="w-full min-h-[44px] py-2.5 rounded-xl bg-white text-black font-semibold text-xs tracking-tight text-center cursor-pointer shadow-lg"
                 >
                   Sign in with Google
                 </button>

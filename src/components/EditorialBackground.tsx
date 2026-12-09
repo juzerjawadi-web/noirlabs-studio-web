@@ -18,7 +18,7 @@ export function EditorialBackground() {
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 pointer-events-none"
         style={{ 
-          backgroundImage: `url(${import.meta.env.BASE_URL}bg-wave.png)`,
+          backgroundImage: `image-set(url("${import.meta.env.BASE_URL}bg-wave.avif") type("image/avif"), url("${import.meta.env.BASE_URL}bg-wave.webp") type("image/webp"), url("${import.meta.env.BASE_URL}bg-wave.png") type("image/png"))`,
           transform: 'translateZ(0)',
         }}
       />

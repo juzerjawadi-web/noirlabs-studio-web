@@ -43,13 +43,18 @@
     border-color: var(--color-graphite);
   }
 
+  html {
+    scroll-behavior: auto;
+    overscroll-behavior-y: none;
+  }
+
   body {
     background-color: var(--color-black);
     color: var(--color-off-white);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   @keyframes float {

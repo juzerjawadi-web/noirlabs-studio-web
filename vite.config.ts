@@ -18,6 +18,7 @@ export default defineConfig(() => {
           manualChunks: {
             'vendor-react': ['react', 'react-dom'],
             'vendor-motion': ['motion'],
+            'vendor-scroll': ['lenis', 'gsap'],
             'vendor-icons': ['lucide-react'],
             'vendor-pdf': ['html2pdf.js', 'react-to-print'],
             'vendor-table': ['@tanstack/react-table'],

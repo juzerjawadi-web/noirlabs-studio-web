@@ -4,6 +4,7 @@ import { formatCurrency } from '../lib/utils';
 import { calculateInvoice } from '../lib/calc';
 import { QRCodeCanvas } from 'qrcode.react';
 import { ModelLogo } from './ModelLogo';
+import { OptimizedPicture } from './ui/OptimizedPicture';
 
 interface Props {
   invoice: Invoice;
@@ -20,7 +21,7 @@ export const InvoicePreview = forwardRef<HTMLDivElement, Props>(({ invoice }, re
       ref={ref}
       style={{
         backgroundColor: 'var(--color-off-white)',
-        backgroundImage: `url(${import.meta.env.BASE_URL}invoice-bg.png)`,
+        backgroundImage: `image-set(url("${import.meta.env.BASE_URL}invoice-bg.avif") type("image/avif"), url("${import.meta.env.BASE_URL}invoice-bg.webp") type("image/webp"), url("${import.meta.env.BASE_URL}invoice-bg.png") type("image/png"))`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -200,8 +201,13 @@ export const InvoicePreview = forwardRef<HTMLDivElement, Props>(({ invoice }, re
             <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-soft-gray)', fontWeight: 600 }}>
               Scan to Pay
             </div>
-            <img 
-              src={`${import.meta.env.BASE_URL}qr-code.jpeg`} 
+            <OptimizedPicture
+              baseName="qr-code"
+              fallbackExt="jpeg"
+              widths={[480]}
+              sizes="120px"
+              width={600}
+              height={833}
               alt="Payment QR Code" 
               onClick={() => setIsQrExpanded(true)}
               style={{ width: '120px', height: '120px', borderRadius: '8px', objectFit: 'cover', border: '1px solid var(--color-light-gray)', cursor: 'zoom-in', transition: 'transform 0.2s ease', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} 
@@ -355,7 +361,16 @@ export const InvoicePreview = forwardRef<HTMLDivElement, Props>(({ invoice }, re
             <div style={{ fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-graphite)', fontWeight: 700, marginBottom: '16px', textAlign: 'center' }}>
               Scan to Pay
             </div>
-            <img src={`${import.meta.env.BASE_URL}qr-code.jpeg`} alt="Payment QR Code" style={{ width: '300px', height: '300px', borderRadius: '12px', objectFit: 'cover' }} />
+            <OptimizedPicture
+              baseName="qr-code"
+              fallbackExt="jpeg"
+              widths={[480]}
+              sizes="300px"
+              width={600}
+              height={833}
+              alt="Payment QR Code"
+              style={{ width: '300px', height: '300px', borderRadius: '12px', objectFit: 'cover' }}
+            />
           </div>
         </div>
       )}

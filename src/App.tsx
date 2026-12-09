@@ -10,7 +10,9 @@ import { ToastProvider, useToast } from './components/Toast';
 import { CurrencyCode, Invoice } from './types';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { AuthProvider } from './context/AuthContext';
+import { SmoothScrollProvider, useSmoothScroll } from './context/SmoothScrollContext';
 import { GOOGLE_CLIENT_ID } from './config/auth';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const InvoicesList = React.lazy(() => import('./components/InvoicesList').then(m => ({ default: m.InvoicesList })));
 const ClientsView = React.lazy(() => import('./components/ClientsView').then(m => ({ default: m.ClientsView })));
@@ -27,6 +29,7 @@ const ViewLoader = () => (
 function MainAppContent() {
   const [currentView, setCurrentView] = useState<AppView>('dashboard');
   const [currency, setCurrency] = useState<CurrencyCode>('INR');
+  const { scrollTo } = useSmoothScroll();
 
   const {
     invoices,
@@ -39,6 +42,16 @@ function MainAppContent() {
     saveCurrent,
     setCurrentInvoice,
   } = useInvoices();
+
+  const hasOpenInvoice = Boolean(currentInvoice);
+
+  React.useEffect(() => {
+    scrollTo(0, { immediate: true });
+    const id = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [currentView, hasOpenInvoice]);
 
   const {
     clients,
@@ -257,7 +270,9 @@ export default function App() {
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <AuthProvider>
         <ToastProvider>
-          <MainAppContent />
+          <SmoothScrollProvider>
+            <MainAppContent />
+          </SmoothScrollProvider>
         </ToastProvider>
       </AuthProvider>
     </GoogleOAuthProvider>

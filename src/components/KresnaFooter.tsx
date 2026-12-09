@@ -55,7 +55,7 @@ export function KresnaFooter() {
   }, []);
 
   return (
-    <footer className="w-full relative z-20 pt-16 pb-12 px-4 sm:px-6">
+    <footer className="w-full relative z-20 pt-16 pb-[calc(3rem+env(safe-area-inset-bottom))] px-4 sm:px-6">
       <style>{`
         .kresna-footer-section {
           width: 100%;
@@ -76,6 +76,7 @@ export function KresnaFooter() {
         /* Left Card — Video Background */
         .kresna-footer-left {
           position: relative;
+          min-width: 0;
           min-height: 340px;
           border-radius: 28px;
           padding: 32px;
@@ -153,9 +154,10 @@ export function KresnaFooter() {
         .kresna-footer-social-row {
           display: flex;
           flex-direction: row;
+          flex-wrap: wrap;
           justify-content: space-between;
           align-items: center;
-          gap: 12px;
+          gap: 10px 12px;
           position: relative;
           z-index: 1;
         }
@@ -206,6 +208,7 @@ export function KresnaFooter() {
           background: var(--color-deep-graphite);
           border-radius: 28px;
           padding: 40px;
+          min-width: 0;
           overflow: visible;
           box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
           display: flex;
@@ -411,7 +414,7 @@ export function KresnaFooter() {
           outline: none;
           font-family: 'DM Sans', sans-serif;
           font-size: 13.5px;
-          color: var(--color-off-white);
+          color: var(--color-black);
           min-width: 0;
         }
 
@@ -480,11 +483,19 @@ export function KresnaFooter() {
         }
 
         @media (max-width: 560px) {
+          .kresna-footer-left {
+            padding: 20px;
+          }
+          .kresna-footer-logo-name {
+            font-size: 18px;
+          }
           .kresna-footer-right {
-            padding: 24px;
+            padding: 20px;
           }
           .kresna-footer-nav-cols {
-            gap: 40px;
+            flex-wrap: wrap;
+            gap: 24px 32px;
+            padding-top: 44px;
           }
           .kresna-footer-bottom {
             flex-direction: column;
@@ -492,20 +503,32 @@ export function KresnaFooter() {
             gap: 24px;
             margin-top: 36px;
           }
-          .kresna-footer-subscribe-row {
+          .kresna-footer-cta-mini {
             width: 100%;
           }
+          .kresna-footer-subscribe-row {
+            width: 100%;
+            max-width: 100%;
+          }
+          .kresna-footer-subscribe-row button {
+            padding: 10px 14px;
+            min-height: 44px;
+          }
           .kresna-footer-lucky-graphic {
-            right: 12px;
-            top: -28px;
+            right: 16px;
+            top: -22px;
+            align-items: flex-end;
           }
           .kresna-lucky-cube {
-            width: 72px;
-            height: 72px;
-            border-radius: 18px;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
           }
           .kresna-lucky-cube-mark {
-            font-size: 32px;
+            font-size: 26px;
+          }
+          .kresna-lucky-text {
+            font-size: 16px;
           }
         }
       `}</style>
